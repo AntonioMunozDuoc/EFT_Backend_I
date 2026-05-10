@@ -1,0 +1,13 @@
+package com.duoc.evaluationservice;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class EvaluationserviceApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

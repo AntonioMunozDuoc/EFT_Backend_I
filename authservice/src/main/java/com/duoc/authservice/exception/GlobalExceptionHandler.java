@@ -1,0 +1,52 @@
+package com.duoc.authservice.exception;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+
+
+// Manejador global de excepciones para la aplicación
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(RecursoNoEncontradoException.class)
+    public ResponseEntity<ErrorResponse> handleNotFound(RecursoNoEncontradoException ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                "Recurso no encontrado",
+                ex.getMessage(),
+                404,
+                LocalDateTime.now()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleBadRequest(IllegalArgumentException ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                "Solicitud inválida",
+                ex.getMessage(),
+                400,
+                LocalDateTime.now()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponse> handleGeneral(Exception ex) {
+
+        ErrorResponse error = new ErrorResponse(
+                "Error interno",
+                "Ocurrió un error inesperado",
+                500,
+                LocalDateTime.now()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}
